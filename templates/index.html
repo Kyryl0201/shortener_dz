@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скорочувач посилань</title>
+  <style>
+    body { font-family: system-ui, Arial; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 10px; font-size: 16px; }
+    button { padding: 10px 14px; font-size: 16px; margin-top: 10px; cursor: pointer; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-top: 18px; }
+    a { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>Скорочувач посилань</h1>
+
+  <form method="POST" action="/shorten">
+    <label for="url">Встав посилання:</label><br />
+    <input id="url" name="url" placeholder="https://example.com/very/long/link" required />
+    <button type="submit">Скоротити</button>
+  </form>
+
+  {% if short_url %}
+    <div class="card">
+      <div><b>Готово!</b></div>
+      <div>Коротке посилання:</div>
+      <div><a href="{{ short_url }}" target="_blank">{{ short_url }}</a></div>
+      <hr />
+      <div>Оригінал:</div>
+      <div><a href="{{ original_url }}" target="_blank">{{ original_url }}</a></div>
+    </div>
+  {% endif %}
+</body>
+</html>
